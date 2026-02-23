@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://7brvvb1kuijn"]
+
+[ext_resource type="Script" uid="uid://dd6rc4w345xnr" path="res://coleccionable/coleccionable.gd" id="1_4fjko"]
+[ext_resource type="Texture2D" uid="uid://dgo7w63lq1o33" path="res://coleccionable/img/Bronze_1.png" id="2_puh4g"]
+[ext_resource type="Texture2D" uid="uid://bhkpatvcjuc27" path="res://coleccionable/img/Bronze_2.png" id="3_snbxb"]
+[ext_resource type="Texture2D" uid="uid://blnxyl2mu8jkn" path="res://coleccionable/img/Bronze_3.png" id="4_d0ewh"]
+[ext_resource type="Texture2D" uid="uid://dq1nf1i54lsal" path="res://coleccionable/img/Bronze_4.png" id="5_ivy44"]
+[ext_resource type="Texture2D" uid="uid://dwucl4rw7w1ne" path="res://coleccionable/img/Bronze_5.png" id="6_ts4eq"]
+[ext_resource type="Texture2D" uid="uid://dtx0mnnrpli6m" path="res://coleccionable/img/Bronze_6.png" id="7_4xqgc"]
+[ext_resource type="Texture2D" uid="uid://u6cj8qcj1u45" path="res://coleccionable/img/Bronze_7.png" id="8_ccd6i"]
+[ext_resource type="Texture2D" uid="uid://bochykt62eq7r" path="res://coleccionable/img/Bronze_8.png" id="9_ao5hv"]
+[ext_resource type="Texture2D" uid="uid://ug8nqkuxqb25" path="res://coleccionable/img/Bronze_9.png" id="10_15cqt"]
+[ext_resource type="Texture2D" uid="uid://qhhqoyi6ue42" path="res://coleccionable/img/Bronze_10.png" id="11_twlae"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fm43b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_puh4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_snbxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d0ewh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ivy44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ts4eq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4xqgc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ccd6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ao5hv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_15cqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_twlae")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gnfvg"]
+radius = 29.274563
+
+[node name="coleccionable" type="Area2D" unique_id=27783868]
+script = ExtResource("1_4fjko")
+
+[node name="ani_moneda" type="AnimatedSprite2D" parent="." unique_id=106898611]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_fm43b")
+
+[node name="col_moneda" type="CollisionShape2D" parent="." unique_id=1132259587]
+shape = SubResource("CircleShape2D_gnfvg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
